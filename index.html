@@ -23,7 +23,7 @@ const islands=[
 {id:'golem',name:'Остров голема',x:0,y:800,rx:205,ry:125,drawRx:230,drawRy:150,color:'#51465c'},
 {id:'paladin',name:'Остров паладина',x:0,y:-1050,rx:220,ry:145,drawRx:250,drawRy:170,color:'#51465c'}
 ];
-function dock(i){const a=.16;return{x:i.x+(i.drawRx+75)*Math.cos(a),y:i.y+(i.drawRy+75)*Math.sin(a)}}function outerDock(i){const d=dock(i),dx=d.x-i.x,dy=d.y-i.y,l=Math.hypot(dx,dy)||1;return{x:d.x+dx/l*115,y:d.y+dy/l*115}}
+function dock(i){const a=.16;return{x:i.x+i.drawRx*Math.cos(a),y:i.y+i.drawRy*Math.sin(a)}}function outerDock(i){const d=dock(i),dx=d.x-i.x,dy=d.y-i.y,l=Math.hypot(dx,dy)||1;return{x:d.x+dx/l*115,y:d.y+dy/l*115}}
 let currentIsland='start',boat=dock(islands[0]),voyage=null,respawnsUsed=0;const trader={x:445,y:-260};
 const p={x:0,y:0,hp:300,max:300,xp:0,lv:1,coins:0,damage:100,speed:50,atk:25,def:0,weapon:'Рука',cd:0,dash:0,invul:0,hitFlash:0};
 const gear=[{name:'Меч',price:100,type:'weapon',damage:200,speed:45,atk:22},{name:'Топор',price:125,type:'weapon',damage:250,speed:40,atk:20},{name:'Булава',price:150,type:'weapon',damage:325,speed:37,atk:15},{name:'Шлем',price:100,type:'armor',slot:'head',def:20,max:400},{name:'Ботинки',price:100,type:'armor',slot:'feet',def:25,max:800},{name:'Поножи',price:125,type:'armor',slot:'legs',def:40,max:700},{name:'Нагрудник',price:150,type:'armor',slot:'chest',def:50,max:550}];
