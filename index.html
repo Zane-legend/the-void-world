@@ -51,7 +51,7 @@ function shop(){if(currentIsland!=='merchant'){note('Торговец прини
 function inventory(){screen='inv';show('inv');$('#invgrid').innerHTML='';let all=[...owned];Object.values(equipped).forEach(x=>{if(x&&!all.includes(x))all.push(x)});if(!all.length)$('#invgrid').innerHTML='<p>Пока пусто. Купи экипировку у торговца.</p>';all.forEach(it=>{let d=document.createElement('div');d.className='item';d.innerHTML='<b>'+it.name+'</b>';d.oncontextmenu=e=>{e.preventDefault();let k=it.type==='weapon'?'weapon':it.slot;if(equipped[k]===it){delete equipped[k];owned.push(it);recalc();inventory()}};let b=document.createElement('button');b.textContent='Надеть';b.onclick=()=>{let k=it.type==='weapon'?'weapon':it.slot;if(equipped[k])owned.push(equipped[k]);equipped[k]=it;owned=owned.filter(x=>x!==it);recalc();inventory()};d.append(b);$('#invgrid').append(d)})}
 function close(){screen='playing';show()}
 $('#play').onclick=()=>{reset();screen='playing';show()};$('#resume').onclick=close;$('#menu1').onclick=$('#menu2').onclick=$('#menu3').onclick=()=>{screen='menu';show('menu')};$('#respawn').onclick=()=>{if(respawnsUsed>=3)return;respawnsUsed++;p.x=0;p.y=0;p.hp=p.max;p.invul=2;$('#livesleft').textContent='Осталось возрождений: '+(3-respawnsUsed);$('#respawn').disabled=respawnsUsed>=3;if(respawnsUsed>=3)$('#respawn').textContent='Лимит возрождений исчерпан';screen='playing';show()};$('#shopclose').onclick=$('#invclose').onclick=close;
-function openBoatMenu(){if(voyage||Math.hypot(p.x-boat.x,p.y-boat.y)>75){note('Подойди ближе к лодке');return}screen='boatmenu';show('boatmenu');let host=$('#islandchoices');host.innerHTML='';islands.filter(i=>i.id!==currentIsland).forEach(i=>{let b=document.createElement('button');b.className='btn';b.textContent=i.name;b.onclick=()=>startVoyage(i);host.append(b)})}
+function openBoatMenu(){if(voyage||Math.hypot(p.x-boat.x,p.y-boat.y)>110){note('Подойди к причалу ближе');return}screen='boatmenu';show('boatmenu');let host=$('#islandchoices');host.innerHTML='';islands.filter(i=>i.id!==currentIsland).forEach(i=>{let b=document.createElement('button');b.className='btn';b.textContent=i.name;b.onclick=()=>startVoyage(i);host.append(b)})}
 function seaRoute(start,end,source,dest){
  const obstacles=islands;
  const nodes=[start,end];
@@ -67,14 +67,15 @@ $('#boatcancel').onclick=()=>{screen='playing';show()};
 function settings(){returnScreen=screen;screen='settings';show('settings')}['set1','set2','set3','set4'].forEach(id=>$('#'+id).onclick=settings);$('#back').onclick=()=>{screen=returnScreen;show(screen==='playing'?null:screen)};$('#exit').onclick=()=>note('Чтобы выйти, закрой вкладку браузера.');
 addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if(k==='v'&&screen==='playing'){cameraMode=cameraMode==='first'?'top':'first';note(cameraMode==='top'?'Вид сверху':'Вид от первого лица');}if(e.key===' '&&screen==='playing')e.preventDefault();if(k==='f'&&screen==='playing'&&currentIsland==='merchant'&&Math.hypot(p.x-trader.x,p.y-trader.y)<85)shop();if(e.key==='Escape'){if(['shop','inv'].includes(screen))close();else if(screen==='playing'){screen='pause';show('pause')}else if(screen==='settings'){screen=returnScreen;show(screen==='playing'?null:screen)}}if(k==='e'&&screen==='playing')inventory()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);canvas.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;if(screen==='playing'&&!voyage){const sens=(Number($('#sens').value)||5)/5;cameraYaw=-Math.PI/2+(e.clientX-W/2)*.004*sens;cameraPitch=Math.max(-.72,Math.min(.72,(e.clientY-H/2)*.003*sens))}});canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('mousedown',e=>{if(screen!=='playing')return;if(e.button===2){if(currentIsland==='merchant'&&Math.hypot(p.x-trader.x,p.y-trader.y)<85)shop();else note('Подойди к торговцу на его острове');return}if(!voyage&&pierHit(e.clientX,e.clientY)){mouse.down=false;openBoatMenu();return}mouse.down=true;/* Магазин открывается только правой кнопкой на острове торговца. */});canvas.addEventListener('mouseup',()=>mouse.down=false);
 function pierHit(mx,my){
- const is=islands.find(i=>i.id===currentIsland)||islands[0],a=outerDock(is),b=dock(is);let q1,q2,thickness=24;
+ const is=islands.find(i=>i.id===currentIsland)||islands[0],a=outerDock(is),b=dock(is),samples=[];
  if(cameraMode==='top'){
   const scale=Math.min(W/900,H/700)*1.85,angle=-cameraYaw-Math.PI/2,cs=Math.cos(angle),sn=Math.sin(angle),cx=W/2,cy=H*.59;
-  const mp=(x,y)=>{const dx=x-p.x,dy=y-p.y;return{x:cx+(dx*cs-dy*sn)*scale,y:cy+(dx*sn+dy*cs)*scale}};
-  q1=mp(a.x,a.y);q2=mp(b.x,b.y);thickness=Math.max(18,22*scale);
- }else{q1=project(a.x,a.y);q2=project(b.x,b.y);if(!q1||!q2)return false;thickness=Math.max(18,22*(q1.scale+q2.scale)/2)}
- const dx=q2.x-q1.x,dy=q2.y-q1.y,len2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((mx-q1.x)*dx+(my-q1.y)*dy)/len2)),x=q1.x+t*dx,y=q1.y+t*dy;
- return Math.hypot(mx-x,my-y)<=thickness;
+  for(let i=0;i<=24;i++){const f=i/24,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,dx=x-p.x,dy=y-p.y;samples.push({x:cx+(dx*cs-dy*sn)*scale,y:cy+(dx*sn+dy*cs)*scale,r:Math.max(12,13*scale)})}
+ }else{
+  for(let i=0;i<=36;i++){const f=i/36,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,q=project(x,y);samples.push(q?{x:q.x,y:q.y,r:Math.max(12,13*q.scale)}:null)}
+ }
+ for(let i=1;i<samples.length;i++){const q1=samples[i-1],q2=samples[i];if(!q1||!q2)continue;const dx=q2.x-q1.x,dy=q2.y-q1.y,len2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((mx-q1.x)*dx+(my-q1.y)*dy)/len2)),x=q1.x+t*dx,y=q1.y+t*dy;if(Math.hypot(mx-x,my-y)<=Math.max(q1.r,q2.r))return true}
+ return false;
 }
 function project(wx,wy){const dx=wx-p.x,dy=wy-p.y,fx=Math.cos(cameraYaw),fy=Math.sin(cameraYaw),rx=-fy,ry=fx,depth=dx*fx+dy*fy,side=dx*rx+dy*ry;if(depth<18)return null;const scale=H*.72/(depth+65),horizon=H*.39-cameraPitch*H*.5;return{x:W/2+side*scale,y:horizon+scale*105,scale,depth}}
 function drawTopDown(){
