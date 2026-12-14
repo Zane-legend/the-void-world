@@ -148,22 +148,39 @@ function draw(){
  if(equipped.weapon){
    if(equipped.weapon.name==='Меч'){
     const u=H;
-    // Butterfly-knife inspired silver blade, pivot and skeletonized handle.
+    // Refined satin-steel butterfly knife with layered bevels and machined handle.
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-    // Blade: tapered, gently curved profile.
-    ctx.beginPath();ctx.moveTo(-.025*u,-.405*u);ctx.quadraticCurveTo(-.19*u,-.57*u,-.43*u,-.79*u);ctx.quadraticCurveTo(-.40*u,-.765*u,-.34*u,-.735*u);ctx.lineTo(-.012*u,-.385*u);ctx.closePath();
-    const bladeGrad=ctx.createLinearGradient(-.36*u,-.76*u,.02*u,-.39*u);bladeGrad.addColorStop(0,'#f8fbff');bladeGrad.addColorStop(.38,'#aebdce');bladeGrad.addColorStop(.72,'#e8eef5');bladeGrad.addColorStop(1,'#77899d');ctx.fillStyle=bladeGrad;ctx.fill();ctx.strokeStyle='#65778b';ctx.lineWidth=1.5;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(-.36*u,-.75*u);ctx.quadraticCurveTo(-.20*u,-.57*u,-.012*u,-.385*u);ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.stroke();
-    // Metal handle scales with openwork slots.
-    ctx.beginPath();ctx.moveTo(-.015*u,-.405*u);ctx.lineTo(.34*u,-.235*u);ctx.lineTo(.365*u,-.265*u);ctx.lineTo(.015*u,-.445*u);ctx.closePath();ctx.fillStyle='#d8e0e9';ctx.fill();ctx.strokeStyle='#647487';ctx.lineWidth=2;ctx.stroke();
-    ctx.beginPath();ctx.moveTo(.012*u,-.385*u);ctx.lineTo(.36*u,-.215*u);ctx.lineTo(.385*u,-.247*u);ctx.lineTo(.04*u,-.425*u);ctx.closePath();ctx.fillStyle='#9eacbc';ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#354454';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(.065*u,-.397*u);ctx.lineTo(.30*u,-.28*u);ctx.stroke();
-    ctx.strokeStyle='#f7fbff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(.085*u,-.414*u);ctx.lineTo(.32*u,-.296*u);ctx.stroke();
-    // Three dark cutouts and hinge screws.
-    for(let i=0;i<3;i++){const x=.105*u+i*.075*u,y=-.385*u+i*.037*u;ctx.fillStyle='#344252';ctx.beginPath();ctx.roundRect(x-.018*u,y-.008*u,.042*u,.014*u,2);ctx.fill();ctx.fillStyle='#eaf0f6';ctx.beginPath();ctx.arc(x-.025*u,y-.022*u,2.4,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#566779';ctx.lineWidth=1;ctx.stroke()}
-    ctx.fillStyle='#f3f6fa';ctx.beginPath();ctx.arc(-.006*u,-.405*u,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#596b7d';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#536477';ctx.beginPath();ctx.arc(-.006*u,-.405*u,2,0,Math.PI*2);ctx.fill();
+    // Soft cast shadow beneath the metal silhouette.
+    ctx.save();ctx.translate(3,5);ctx.globalAlpha=.22;ctx.fillStyle='#111820';
+    ctx.beginPath();ctx.moveTo(-.025*u,-.405*u);ctx.quadraticCurveTo(-.19*u,-.57*u,-.43*u,-.79*u);ctx.quadraticCurveTo(-.40*u,-.765*u,-.34*u,-.735*u);ctx.lineTo(-.012*u,-.385*u);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(-.015*u,-.405*u);ctx.lineTo(.34*u,-.235*u);ctx.lineTo(.385*u,-.247*u);ctx.lineTo(.04*u,-.425*u);ctx.closePath();ctx.fill();ctx.restore();
+    // Blade body, with a curved spine and a narrow cutting bevel.
+    ctx.beginPath();ctx.moveTo(-.018*u,-.405*u);ctx.quadraticCurveTo(-.19*u,-.565*u,-.432*u,-.792*u);ctx.quadraticCurveTo(-.416*u,-.754*u,-.389*u,-.724*u);ctx.quadraticCurveTo(-.19*u,-.535*u,.012*u,-.382*u);ctx.closePath();
+    const steel=ctx.createLinearGradient(-.40*u,-.78*u,.02*u,-.39*u);steel.addColorStop(0,'#f9fcff');steel.addColorStop(.16,'#cbd6e2');steel.addColorStop(.34,'#7f91a5');steel.addColorStop(.53,'#edf3f8');steel.addColorStop(.72,'#a8b7c7');steel.addColorStop(.9,'#e5edf5');steel.addColorStop(1,'#697d91');ctx.fillStyle=steel;ctx.fill();ctx.strokeStyle='#526579';ctx.lineWidth=1.5;ctx.stroke();
+    // Ground bevel and fine bright cutting edge.
+    ctx.beginPath();ctx.moveTo(-.432*u,-.792*u);ctx.quadraticCurveTo(-.25*u,-.59*u,.012*u,-.382*u);ctx.quadraticCurveTo(-.19*u,-.52*u,-.389*u,-.724*u);ctx.closePath();
+    const bevel=ctx.createLinearGradient(-.4*u,-.77*u,.02*u,-.39*u);bevel.addColorStop(0,'#eaf1f8');bevel.addColorStop(.5,'#8e9fb2');bevel.addColorStop(1,'#f8fbff');ctx.fillStyle=bevel;ctx.fill();
+    ctx.beginPath();ctx.moveTo(-.432*u,-.792*u);ctx.quadraticCurveTo(-.22*u,-.57*u,.012*u,-.382*u);ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.8;ctx.stroke();
+    // Subtle central fuller and reflected light bands.
+    ctx.beginPath();ctx.moveTo(-.355*u,-.724*u);ctx.quadraticCurveTo(-.18*u,-.56*u,-.045*u,-.438*u);ctx.strokeStyle='rgba(57,75,94,.48)';ctx.lineWidth=3.2;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-.345*u,-.735*u);ctx.quadraticCurveTo(-.18*u,-.565*u,-.06*u,-.445*u);ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=1.2;ctx.stroke();
+    // Two-piece skeletonized handle scales, with dark recessed channels.
+    const handlePath=()=>{ctx.beginPath();ctx.moveTo(-.012*u,-.405*u);ctx.lineTo(.335*u,-.232*u);ctx.lineTo(.371*u,-.258*u);ctx.lineTo(.018*u,-.438*u);ctx.closePath()};
+    handlePath();const hgrad=ctx.createLinearGradient(0,-.44*u,.37*u,-.23*u);hgrad.addColorStop(0,'#f5f8fc');hgrad.addColorStop(.28,'#8999aa');hgrad.addColorStop(.52,'#e7edf3');hgrad.addColorStop(.78,'#78899b');hgrad.addColorStop(1,'#dce4ec');ctx.fillStyle=hgrad;ctx.fill();ctx.strokeStyle='#45576a';ctx.lineWidth=2;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(.018*u,-.398*u);ctx.lineTo(.348*u,-.232*u);ctx.lineTo(.357*u,-.246*u);ctx.lineTo(.03*u,-.414*u);ctx.closePath();ctx.fillStyle='#344252';ctx.fill();
+    ctx.beginPath();ctx.moveTo(.035*u,-.419*u);ctx.lineTo(.357*u,-.254*u);ctx.lineTo(.379*u,-.27*u);ctx.lineTo(.055*u,-.435*u);ctx.closePath();ctx.fillStyle='#cbd5df';ctx.fill();ctx.strokeStyle='#526477';ctx.lineWidth=1.3;ctx.stroke();
+    // Machined longitudinal rails and bevel glints.
+    ctx.beginPath();ctx.moveTo(.04*u,-.407*u);ctx.lineTo(.34*u,-.255*u);ctx.strokeStyle='#f8fbff';ctx.lineWidth=1.7;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(.065*u,-.385*u);ctx.lineTo(.315*u,-.258*u);ctx.strokeStyle='#68798b';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(.085*u,-.39*u);ctx.lineTo(.30*u,-.281*u);ctx.strokeStyle='#dce5ed';ctx.lineWidth=1;ctx.stroke();
+    // Three recessed slots with inner metal highlights.
+    for(let i=0;i<3;i++){const x=.115*u+i*.069*u,y=-.379*u+i*.035*u;ctx.save();ctx.translate(x,y);ctx.rotate(.47);ctx.fillStyle='#263544';ctx.beginPath();ctx.roundRect(-.021*u,-.006*u,.047*u,.014*u,2);ctx.fill();ctx.strokeStyle='#b9c5d1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-.015*u,.002*u);ctx.lineTo(.015*u,.002*u);ctx.stroke();ctx.restore()}
+    // Steel pivot and handle screws with recessed centers.
+    for(const [x,y,r] of [[-.004*u,-.405*u,5],[.045*u,-.365*u,3.3],[.315*u,-.247*u,3.2]]){ctx.fillStyle='#526477';ctx.beginPath();ctx.arc(x,y,r+1,0,Math.PI*2);ctx.fill();const sg=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);sg.addColorStop(0,'#ffffff');sg.addColorStop(.45,'#c5d0dc');sg.addColorStop(1,'#647589');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#526477';ctx.lineWidth=1;ctx.stroke();ctx.strokeStyle='#526477';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x-r*.42,y);ctx.lineTo(x+r*.42,y);ctx.stroke()}
+    // Small guard collar where blade meets handle.
+    ctx.beginPath();ctx.moveTo(-.025*u,-.414*u);ctx.lineTo(.025*u,-.39*u);ctx.lineTo(.034*u,-.407*u);ctx.lineTo(-.014*u,-.432*u);ctx.closePath();ctx.fillStyle='#dce4ec';ctx.fill();ctx.strokeStyle='#566a7e';ctx.lineWidth=1.2;ctx.stroke();
     ctx.restore();
-   }else{ctx.fillStyle='#d5dce8';ctx.fillRect(-4,-H*.48,8,H*.25);ctx.fillStyle='#b58b56';ctx.fillRect(-13,-H*.25,26,5)}
+   }   }else{ctx.fillStyle='#d5dce8';ctx.fillRect(-4,-H*.48,8,H*.25);ctx.fillStyle='#b58b56';ctx.fillRect(-13,-H*.25,26,5)}
   }
  ctx.restore();
  // Красная виньетка показывает полученный урон.
