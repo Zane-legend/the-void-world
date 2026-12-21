@@ -149,7 +149,7 @@ function draw(){
  if(equipped.weapon){
    if(equipped.weapon.name==='Меч'){
     const u=H;
-    if(swordSkinImage.complete&&swordSkinImage.naturalWidth){ctx.save();ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=9;ctx.shadowOffsetX=4;ctx.shadowOffsetY=6;ctx.drawImage(swordSkinImage,-.45*u,-.81*u,.86*u,.46*u);ctx.restore()}
+    if(swordSkinImage.complete&&swordSkinImage.naturalWidth){ctx.save();ctx.shadowColor='rgba(0,0,0,.42)';ctx.shadowBlur=9;ctx.shadowOffsetX=4;ctx.shadowOffsetY=6;ctx.drawImage(swordSkinImage,-.45*u,-.66*u,.86*u,.46*u);ctx.restore()}
    }   }else{ctx.fillStyle='#d5dce8';ctx.fillRect(-4,-H*.48,8,H*.25);ctx.fillStyle='#b58b56';ctx.fillRect(-13,-H*.25,26,5)}
   }
  ctx.restore();
