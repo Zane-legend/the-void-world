@@ -18,13 +18,13 @@ let screen='menu',keys={},mouse={down:false,x:W/2,y:H*.48},last=performance.now(
 function playAttackSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,profiles={'Рука':{wave:'sine',start:105,end:42,duration:.11,volume:.2},'Меч':{wave:'triangle',start:720,end:180,duration:.19,volume:.13},'Топор':{wave:'sawtooth',start:230,end:55,duration:.27,volume:.18},'Булава':{wave:'square',start:115,end:32,duration:.22,volume:.16}},v=profiles[p.weapon]||profiles['Рука'],osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();osc.type=v.wave;osc.frequency.setValueAtTime(v.start,now);osc.frequency.exponentialRampToValueAtTime(v.end,now+v.duration);filter.type='lowpass';filter.frequency.setValueAtTime(p.weapon==='Меч'?2600:900,now);filter.frequency.exponentialRampToValueAtTime(180,now+v.duration);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(v.volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+v.duration);osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+v.duration)}catch(e){}}
 const islands=[
 {id:'start',name:'Начальный остров',x:0,y:0,rx:325,ry:215,drawRx:365,drawRy:255,color:'#b1a59e'},
-{id:'knights',name:'Остров фиолетовых рыцарей',x:-480,y:300,rx:300,ry:170,drawRx:345,drawRy:220,color:'#51465c'},
-{id:'merchant',name:'Остров торговца',x:470,y:-260,rx:250,ry:140,drawRx:295,drawRy:190,color:'#51465c'},
-{id:'golem',name:'Остров голема',x:0,y:800,rx:370,ry:230,drawRx:415,drawRy:275,color:'#51465c'},
-{id:'paladin',name:'Остров паладина',x:0,y:-1050,rx:400,ry:260,drawRx:455,drawRy:305,color:'#51465c'}
+{id:'knights',name:'Остров фиолетовых рыцарей',x:-1250,y:850,rx:300,ry:170,drawRx:345,drawRy:220,color:'#51465c'},
+{id:'merchant',name:'Остров торговца',x:1300,y:-750,rx:250,ry:140,drawRx:295,drawRy:190,color:'#51465c'},
+{id:'golem',name:'Остров голема',x:0,y:1750,rx:370,ry:230,drawRx:415,drawRy:275,color:'#51465c'},
+{id:'paladin',name:'Остров паладина',x:0,y:-1900,rx:400,ry:260,drawRx:455,drawRy:305,color:'#51465c'}
 ];
 function dock(i){const a=.16;return{x:i.x+i.drawRx*Math.cos(a),y:i.y+i.drawRy*Math.sin(a)}}function outerDock(i){const d=dock(i),dx=d.x-i.x,dy=d.y-i.y,l=Math.hypot(dx,dy)||1;return{x:d.x+dx/l*115,y:d.y+dy/l*115}}
-let currentIsland='start',boat=dock(islands[0]),voyage=null,respawnsUsed=0;const trader={x:445,y:-260};
+let currentIsland='start',boat=dock(islands[0]),voyage=null,respawnsUsed=0;const trader={x:1275,y:-750};
 const p={x:0,y:0,hp:300,max:300,xp:0,lv:1,coins:0,damage:100,speed:50,atk:25,def:0,weapon:'Рука',cd:0,dash:0,invul:0,hitFlash:0};
 const gear=[{name:'Меч',price:100,type:'weapon',damage:200,speed:45,atk:22},{name:'Топор',price:125,type:'weapon',damage:250,speed:40,atk:20},{name:'Булава',price:150,type:'weapon',damage:325,speed:37,atk:15},{name:'Шлем',price:100,type:'armor',slot:'head',def:20,max:400},{name:'Ботинки',price:100,type:'armor',slot:'feet',def:25,max:800},{name:'Поножи',price:125,type:'armor',slot:'legs',def:40,max:700},{name:'Нагрудник',price:150,type:'armor',slot:'chest',def:50,max:550}];
 let owned=[],equipped={},mobs=[],crabRespawns=[],knightRespawns=[],levelMultiplier=1;
@@ -33,10 +33,10 @@ function reset(){currentIsland='start';boat=dock(islands[0]);voyage=null;respawn
 mob('Осколочный краб',-78,-18,500,100,0,28,'#a855f7','crab',35),
 mob('Осколочный краб',68,-12,500,100,0,41,'#a855f7','crab',35),
 mob('Осколочный краб',8,65,500,100,0,54,'#a855f7','crab',35),
-mob('Фиолетовый рыцарь',-480,270,2500,500,100,34,'#9333ea','knight',70),
-mob('Фиолетовый рыцарь',-510,330,2500,500,100,49,'#9333ea','knight',70),
-mob('Большой фиолетовый голем',0,800,10000,2000,0,22,'#7e22ce','mini',250),
-mob('Осколочный паладин',0,-1050,75000,15000,0,31,'#581c87','boss',1000)];
+mob('Фиолетовый рыцарь',-1250,820,2500,500,100,34,'#9333ea','knight',70),
+mob('Фиолетовый рыцарь',-1280,880,2500,500,100,49,'#9333ea','knight',70),
+mob('Большой фиолетовый голем',0,1750,10000,2000,0,22,'#7e22ce','mini',250),
+mob('Осколочный паладин',0,-1900,75000,15000,0,31,'#581c87','boss',1000)];
 mobs.forEach(m=>{const bi=m.kind==='crab'?'start':m.kind==='knight'?'knights':m.kind==='mini'?'golem':'paladin',is=islands.find(q=>q.id===bi);m.bounds={x:is.x,y:is.y,rx:is.rx,ry:is.ry};m.x+=Math.random()*12-6;m.y+=Math.random()*12-6})}
 function spawnKnight(){const island=islands[Math.floor(Math.random()*islands.length)];const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*.72;const x=island.x+Math.cos(a)*island.rx*r,y=island.y+Math.sin(a)*island.ry*r;const m=mob('Фиолетовый рыцарь',x,y,2500,500,100,34+Math.random()*20,'#9333ea','knight',70);m.bounds={x:island.x,y:island.y,rx:island.rx,ry:island.ry};mobs.push(m);note('Новый фиолетовый рыцарь появился: '+island.name)}
 function spawnCrab(){const island=islands[Math.floor(Math.random()*islands.length)];const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*.72;const x=island.x+Math.cos(a)*island.rx*r,y=island.y+Math.sin(a)*island.ry*r;const m=mob('Осколочный краб',x,y,500,100,0,28+Math.random()*27,'#a855f7','crab',35);m.bounds={x:island.x,y:island.y,rx:island.rx,ry:island.ry};mobs.push(m);note('Новый осколочный краб появился: '+island.name)}
