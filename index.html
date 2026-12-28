@@ -158,6 +158,18 @@ function draw(){
     ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.arc(0,-u*.015,u*.045,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#596779';ctx.stroke();ctx.restore();
    }else{ctx.fillStyle='#d5dce8';ctx.fillRect(-4,-H*.48,8,H*.25);ctx.fillStyle='#b58b56';ctx.fillRect(-13,-H*.25,26,5)}
   }
+  // Пальцы поверх рукояти: рука визуально обхватывает меч, а не просто находится за ним.
+  if(equipped.weapon&&equipped.weapon.name==='Меч'){
+    ctx.save();ctx.translate(0,H*.015);ctx.rotate(-.08);
+    const skin=ctx.createLinearGradient(-H*.07,0,H*.07,0);skin.addColorStop(0,'#9b6655');skin.addColorStop(.35,'#e4b59a');skin.addColorStop(.72,'#f0c4a8');skin.addColorStop(1,'#a87360');
+    ctx.fillStyle=skin;ctx.strokeStyle='#805447';ctx.lineWidth=1.5;
+    // Ладонь и четыре пальца, охватывающие рукоять
+    ctx.beginPath();ctx.roundRect(-H*.075,-H*.075,H*.15,H*.105,H*.035);ctx.fill();ctx.stroke();
+    for(let k=0;k<4;k++){const yy=-H*(.07-k*.022);ctx.beginPath();ctx.roundRect(-H*.082,yy,H*.164,H*.025,H*.012);ctx.fill();ctx.stroke()}
+    // Большой палец с боковой стороны рукояти
+    ctx.beginPath();ctx.roundRect(H*.035,-H*.105,H*.075,H*.035,H*.016);ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
  ctx.restore();
  // Красная виньетка показывает полученный урон.
  if(p.hitFlash>0){const a=Math.min(.72,(p.hitFlash/.65)*.62),g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.22,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,'rgba(255,0,35,0)');g.addColorStop(.58,'rgba(255,0,35,0)');g.addColorStop(1,'rgba(220,0,35,'+a+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
